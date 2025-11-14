@@ -1,0 +1,52 @@
+Attribute VB_Name = "Common"
+Option Explicit
+
+'================================================
+' WIN API
+'================================================
+Private Declare Function lstrlen Lib "kernel32" Alias "lstrlenA" (ByVal lpString As Long) As Long
+Private Declare Sub CopyMemory Lib "kernel32" Alias "RtlMoveMemory" (Destination As Any, Source As Any, ByVal Length As Long)
+
+'================================================
+' Vars
+'================================================
+Private mState As Long
+
+'================================================
+' LuaScript
+'================================================
+Public Property Get LuaScript() As String
+    LuaScript = "Sample.lua"
+End Property
+
+'================================================
+' Main
+'================================================
+Public Sub Main()
+    Dim r As Long
+    mState = luaL_newstate()
+    luaL_openlibs mState
+    r = luaL_loadfilex(mState, LuaScript, vbNullString)
+    If r Then
+        Debug.Print ">> Loading Error = " & Ptr2Str(lua_tolstring(mState, -1, 0))
+    Else
+        r = lua_pcallk(mState, 0, 1, 0, 0, 0)
+        If r Then
+            Debug.Print ">> Running Error = " & Ptr2Str(lua_tolstring(mState, -1, 0))
+        Else
+            Debug.Print ">> Return Value = " & Ptr2Str(lua_tolstring(mState, -1, 0))
+        End If
+    End If
+    lua_close mState
+End Sub
+
+'================================================
+' Ptr2Str
+'================================================
+Public Function Ptr2Str(ByVal pPointer As Long) As String
+    Dim n As Long
+    n = lstrlen(ByVal pPointer)
+    If n <= 0 Then Exit Function
+    Ptr2Str = String(n, 0)
+    CopyMemory ByVal Ptr2Str, ByVal pPointer, n
+End Function

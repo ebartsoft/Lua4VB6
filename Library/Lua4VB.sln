@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.34729.46
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Lua4VB", "Lua4VB.vcxproj", "{3088DB97-1165-47FD-BA5F-DDAA3F383DA6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x86 = Debug|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3088DB97-1165-47FD-BA5F-DDAA3F383DA6}.Debug|x86.ActiveCfg = Debug|Win32
+		{3088DB97-1165-47FD-BA5F-DDAA3F383DA6}.Debug|x86.Build.0 = Debug|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A9DF9F82-860A-48F9-9476-DAA54E0B8EEA}
+	EndGlobalSection
+EndGlobal
